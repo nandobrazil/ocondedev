@@ -19,8 +19,8 @@ gallery:
     caption: Gerador de CPF, com máscara e cópia em um toque
   - src: ./validador-cnpj.webp
     caption: Validador de CNPJ
-featured: 6
-order: 5
+featured: 8
+order: 7
 ---
 
 ## O problema

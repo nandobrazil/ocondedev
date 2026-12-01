@@ -25,8 +25,8 @@ gallery:
     caption: Editor de programa de treino na web, tema claro. Cada mudança é salva na hora, mesmo com a rede caindo.
   - src: ./editor-dark.webp
     caption: O mesmo editor no tema escuro (dados de demonstração).
-featured: 2
-order: 2
+featured: 3
+order: 3
 ---
 
 ## O problema

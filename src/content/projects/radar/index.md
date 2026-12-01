@@ -26,8 +26,8 @@ gallery:
     caption: Docs do trecho de código que acompanha cada erro
   - src: ./sdk-nestjs.webp
     caption: Guia de instalação no NestJS
-featured: 1
-order: 1
+featured: 2
+order: 2
 ---
 
 ## O problema

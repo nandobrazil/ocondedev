@@ -18,8 +18,8 @@ stack:
   - Google Cloud Storage
 links: {}
 cover: ./desktop.svg
-featured: 5
-order: 11
+featured: 7
+order: 12
 ---
 
 ## O problema

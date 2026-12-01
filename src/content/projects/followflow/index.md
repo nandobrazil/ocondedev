@@ -16,7 +16,7 @@ links:
   site: https://seguimores.oconde.dev
 cover: ./desktop.webp
 mobile: ./mobile.webp
-order: 6
+order: 8
 ---
 
 ## O problema

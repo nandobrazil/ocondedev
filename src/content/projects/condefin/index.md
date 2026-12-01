@@ -16,8 +16,8 @@ links:
   store: https://apps.apple.com/app/id6760158274
 cover: ./desktop.webp
 mobile: ./mobile.webp
-featured: 4
-order: 8
+featured: 6
+order: 9
 ---
 
 ## O problema

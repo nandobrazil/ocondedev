@@ -16,8 +16,8 @@ links:
   site: https://arvorede.link
 cover: ./desktop.webp
 mobile: ./mobile.webp
-featured: 3
-order: 3
+featured: 5
+order: 5
 ---
 
 ## O problema

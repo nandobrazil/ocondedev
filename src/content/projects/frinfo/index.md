@@ -20,7 +20,7 @@ mobile: ./mobile.webp
 gallery:
   - src: ./otp.webp
     caption: OTP Authenticator em auth.frinfo.com.br
-order: 13
+order: 14
 ---
 
 ## O problema
