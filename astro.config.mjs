@@ -6,5 +6,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   image: { layout: 'constrained', responsiveStyles: true, dangerouslyProcessSVG: true },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/jarvis/') })],
 });

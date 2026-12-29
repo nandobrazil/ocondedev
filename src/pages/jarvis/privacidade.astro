@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Jarvis: privacidade — oconde.dev"
+  description="Privacidade do Jarvis, aplicativo de uso pessoal."
+  isIndexed={false}
+>
+  <section class="container privacy">
+    <h1>Jarvis: privacidade</h1>
+    <p>
+      O Jarvis é um aplicativo pessoal, usado só por quem o criou. Ele acessa no Google Drive apenas os arquivos que ele
+      mesmo cria, para guardar cópias de segurança. Não coleta dados de outras pessoas, não compartilha nada com terceiros
+      e não exibe anúncios. O acesso pode ser retirado a qualquer momento em
+      <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .privacy {
+    padding-block: 6rem 4rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .privacy p {
+    max-width: 42rem;
+  }
+</style>
