@@ -1,6 +1,7 @@
 ---
 name: CondeFin
-tagline: Controle financeiro pessoal, offline-first e freemium, publicado na App Store.
+tagline: App de controle financeiro que funciona sem internet, com assinatura opcional. Está na App Store.
+signText: finanças pessoais, na App Store
 category: lab
 status: live
 period: 2026 – hoje
@@ -26,9 +27,9 @@ Eu queria um app de finanças que funcionasse no avião e sincronizasse quando v
 
 ## O que eu construí
 
-Um app em Expo com arquitetura offline-first: tudo grava no aparelho e sincroniza com o Supabase; modelo freemium com assinatura; atualizações por OTA. Está publicado na App Store, com a landing e as páginas legais em condefin.oconde.dev.
+Um app em Expo que grava tudo no aparelho e sincroniza com o Supabase quando há conexão. O básico é grátis e a assinatura é opcional. Está na App Store, e a página de apresentação e os textos legais ficam em condefin.oconde.dev.
 
-## Decisões que valem contar
+## Decisões
 
 - Supabase no lugar de um backend próprio, para publicar antes e operar menos.
 - Atualizações OTA pelo EAS: correção pequena chega sem passar pela revisão da loja.

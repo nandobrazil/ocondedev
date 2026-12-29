@@ -1,6 +1,7 @@
 ---
 name: Tredi
-tagline: App de treino e dieta para alunos e profissionais, com sincronização offline e vínculo entre contas.
+tagline: App de treino e dieta para alunos, personal trainers e nutricionistas. Funciona sem internet.
+signText: treino e dieta, na App Store
 category: product
 status: live
 period: 2026 – hoje
@@ -31,7 +32,7 @@ order: 3
 
 ## O problema
 
-Personal trainers e nutricionistas mandam planos por PDF e WhatsApp, o aluno perde o fio em uma semana, e os apps existentes ou são pesados demais ou cobram por aluno. Eu queria algo que funcionasse na academia sem sinal e que o profissional conseguisse acompanhar de verdade.
+Personal trainers e nutricionistas mandam planos por PDF e WhatsApp, o aluno se perde em uma semana, e os apps que existem são pesados ou cobram por aluno. Eu queria um que funcionasse na academia sem sinal e deixasse o profissional acompanhar o que o aluno fez.
 
 ## O que eu construí
 
@@ -39,7 +40,7 @@ Um app para o aluno (treinos do dia, dieta, avaliações físicas, progresso, v�
 
 Na web, uma landing estática, a área da conta (perfil, sessões, solicitações, exportar os próprios dados) e, para o profissional, alunos, convites e um editor de programas de treino. Para a equipe, um backoffice com login em duas etapas para responder as solicitações dos usuários.
 
-## Decisões que valem contar
+## Decisões
 
 - Sync offline-first por fila de mudanças: o aluno treina sem internet e o servidor resolve o que chegou depois.
 - O editor web não guarda rascunho no navegador: cada alteração vai para a API por uma fila que junta o que foi digitado, reenvia quando a rede volta e pausa se a sessão vence. Perder o treino montado foi a reclamação mais citada contra os concorrentes.

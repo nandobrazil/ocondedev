@@ -1,6 +1,7 @@
 ---
 name: AnunciaBem
-tagline: "ERP para lojas de celulares: aparelhos por IMEI, frente de caixa, financeiro e assistência técnica, também por MCP."
+tagline: ERP para lojas de celulares, com estoque por IMEI, frente de caixa, financeiro e assistência técnica.
+signText: ERP para lojas de celulares
 category: product
 status: live
 period: 2025 – hoje
@@ -35,24 +36,24 @@ order: 1
 
 ## O problema
 
-Loja de celular vende o mesmo modelo por preços diferentes: cada aparelho tem IMEI, condição, bateria e custo próprios. Na maioria das lojas isso vive numa planilha, o usado que entra na troca é anotado no papel e o conserto fica em outro sistema. Os sistemas de varejo genéricos tratam o celular como se fosse capa, por quantidade, e o lojista não sabe quanto lucrou em cada aparelho.
+Loja de celular vende o mesmo modelo por preços diferentes: cada aparelho tem IMEI, condição, bateria e custo próprios. Muita loja controla isso numa planilha, anota no papel o usado que entra na troca e deixa o conserto em outro sistema. Sistema de varejo genérico conta celular por quantidade, como se fosse capinha, e o lojista fica sem saber quanto lucrou em cada aparelho.
 
 ## O que eu construí
 
 A primeira versão publicava o catálogo da loja numa vitrine e na OLX. Em novembro de 2026 reconstruí o AnunciaBem como um ERP para lojas de celulares, sobre uma plataforma multi-vertical, e coloquei no ar com a primeira loja usando.
 
-O aparelho entra pelo IMEI, com condição, bateria e custo, sozinho ou numa compra com o frete rateado. A capa e o acessório entram por quantidade, com custo médio. A frente de caixa vende com pagamento dividido, troco e crediário, e aceita o usado do cliente como parte do pagamento. O caixa da loja tem abertura, sangria e fechamento conferido. O financeiro nasce das vendas e das compras: contas a receber e a pagar e fluxo de caixa. Garantia e recibo saem da venda com texto que não muda depois.
+O aparelho entra pelo IMEI, com condição, bateria e custo, sozinho ou numa compra com o frete rateado. A capa e o acessório entram por quantidade, com custo médio. A frente de caixa vende com pagamento dividido, troco e crediário, e aceita o usado do cliente como parte do pagamento. O caixa da loja tem abertura, sangria e fechamento conferido. Contas a pagar, contas a receber e fluxo de caixa são gerados pelas vendas e compras. Garantia e recibo saem da venda, e o texto deles não muda depois.
 
-A assistência técnica abre a ordem de serviço com checklist, envia o orçamento que o cliente aprova por um link, baixa as peças do estoque e cobra a entrega como uma venda. A vitrine de cada loja mostra só o que tem em estoque. Por cima de tudo isso há equipe com papéis, auditoria de cada alteração, chaves de API e um servidor MCP.
+A assistência técnica abre a ordem de serviço com checklist, envia o orçamento que o cliente aprova por um link, baixa as peças do estoque e cobra a entrega como uma venda. A vitrine de cada loja mostra só o que tem em estoque. O sistema também tem equipe com papéis, auditoria de cada alteração, chaves de API e um servidor MCP.
 
-## Decisões que valem contar
+## Decisões
 
 - O livro de movimentações do estoque nunca é alterado: um gatilho no Postgres recusa `UPDATE`, e só o módulo de estoque escreve nele, o que o teste de arquitetura cobra. Corrigir é lançar o contrário. Quando o primeiro lojista pediu para corrigir o IMEI de uma entrada e desfazer uma baixa, a correção virou estorno mais entrada nova, sem abrir exceção, e um gatilho novo exige que o estorno espelhe exatamente o movimento original.
 - O código é dividido em camadas cobradas por teste de arquitetura: o núcleo não conhece o negócio, e o negócio não conhece celular. Venda, estoque e documentos declaram portas, e o vertical de celulares se pendura nelas. Não existe lista de exceções.
 - Toda operação nasce como ferramenta MCP, com os mesmos escopos da tela, e o caso de uso não depende de HTTP. Ver custo é uma permissão à parte: sem ela, a API omite custo e lucro para a tela, para a chave de API e para a IA.
 - Dinheiro é sempre `Decimal`, comparado e somado pelos métodos, nunca com `+` ou `Number()`.
 - Um único Worker da Cloudflare serve a vitrine de todas as lojas em `*.anunciabem.shop` e valida cada resposta da API contra um contrato em Zod.
-- Reconstruí com agentes de IA, uma etapa por vez, cada uma aprovada antes da seguinte. A documentação dentro do repositório é tratada como infraestrutura: doc errada faz o agente errar com confiança.
+- Reconstruí com agentes de IA, uma etapa por vez, e só passei para a seguinte depois de aprovar a anterior. Trato a documentação do repositório como parte do sistema, porque o agente segue doc errada sem desconfiar.
 - No corte de produção, o banco da primeira versão ficou num schema separado para permitir a volta, e o deploy é manual por decisão minha.
 
 ## Números

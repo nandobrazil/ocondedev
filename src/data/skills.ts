@@ -12,7 +12,7 @@ export interface SkillGroup {
 }
 
 export const levelLabel: Record<SkillLevel, string> = {
-  daily: 'uso todo dia',
+  daily: 'todo dia',
   solid: 'uso bem',
   used: 'já usei',
 };

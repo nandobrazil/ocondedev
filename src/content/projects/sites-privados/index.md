@@ -1,6 +1,6 @@
 ---
 name: Sites privados
-tagline: Mais de dez sites de uso pessoal, para controles, planos e eventos da minha vida, que eu mesmo uso todo dia.
+tagline: Mais de dez sites pequenos que fiz para uso próprio, do controle de dieta ao roteiro de viagem.
 category: personal
 status: private
 period: 2021 – hoje
@@ -22,7 +22,7 @@ order: 16
 
 ## O problema
 
-Toda planilha que eu mantinha virava uma bagunça em um mês, e todo app pronto resolvia 80% do que eu precisava e cobrava pelos outros 20%. Para as coisas da minha vida, descobri que sai mais barato e dura mais escrever um site pequeno, com login, do meu jeito, e deixar rodando no meu cluster.
+Toda planilha que eu mantinha virava uma bagunça em um mês, e todo app pronto resolvia 80% do que eu precisava e cobrava pelos outros 20%. Para as minhas coisas, descobri que sai mais barato e dura mais escrever um site pequeno, com login, e deixar rodando no meu cluster.
 
 ## O que eu construí
 
@@ -35,9 +35,9 @@ São mais de dez sites privados, atrás de login, cada um com um banco pequeno e
 - **go.oconde.dev**, encurtador de links que roda inteiro num Cloudflare Worker, sem servidor.
 - **Hub**, o espelho do cluster que também está nesta lista de projetos.
 
-## Decisões que valem contar
+## Decisões
 
 - Cada site nasce de um modelo comum (login, banco, deploy, cartão no Hub), então sair do zero leva uma tarde.
 - SQLite num volume persistente quando o banco é de duas pessoas; Postgres compartilhado quando precisa de mais.
-- O que deixa de ser usado é arquivado com dump e registro no histórico, não apagado no susto.
+- O que deixo de usar é arquivado, com dump do banco e registro no histórico.
 - Um site pessoal que dá certo vira produto: foi o caminho do Titan para o Tredi e do Fyn para o CondeFin.

@@ -1,6 +1,6 @@
 ---
 name: Hub
-tagline: Espelho ao vivo do cluster, um cartão por namespace com endereços, memória, CPU e estado, sem cadastro manual.
+tagline: Mostra o que está rodando em cada servidor, com endereço, memória, CPU e estado lidos do Kubernetes.
 category: infra
 status: live
 period: 2026 – hoje
@@ -19,14 +19,14 @@ order: 13
 
 ## O problema
 
-Com muitos namespaces num cluster só, eu perdia a conta do que rodava onde, quanto cada coisa consumia e, pior, do que cada projeto era. Uma planilha de inventário fica velha no dia seguinte.
+Com muitos namespaces num cluster só, eu perdia a conta do que rodava onde e de quanto cada coisa consumia. Às vezes nem lembrava o que era o projeto. Uma planilha de inventário ficaria velha no dia seguinte.
 
 ## O que eu construí
 
 Um binário em Go só com a biblioteca padrão. Ele fala com a API do Kubernetes por uma ServiceAccount só de leitura, agrega por namespace (endereços, prontidão, memória e CPU em uso, disco pedido, imagens, idade) e guarda o retrato por 15 segundos. Cada namespace carrega título, descrição, categoria, repositório e nota operacional como anotações, e um projeto publicado amanhã aparece sozinho. Tem busca, filtro por categoria, ficha detalhada e um modo local com fixture para desenvolver sem cluster.
 
-## Decisões que valem contar
+## Decisões
 
-- O inventário é o próprio cluster: nada de banco, nada de cadastro.
+- O inventário é o próprio cluster, sem banco e sem cadastro.
 - Uma política admite namespace novo só com título e descrição, para o cartão nunca sair vazio.
-- Dois mebibytes de memória, atrás do basic auth do Traefik.
+- Usa dois mebibytes de memória e fica atrás do basic auth do Traefik.

@@ -1,6 +1,6 @@
 ---
 name: Frinfo
-tagline: O site da minha consultoria de software e um autenticador OTP web, aberto e sem instalação.
+tagline: O site da minha consultoria de software e um autenticador OTP que roda no navegador.
 category: infra
 status: live
 period: 2021 – hoje
@@ -31,7 +31,7 @@ A consultoria que fundei em 2021 precisava de um site institucional, e eu queria
 
 O site da Frinfo em Next.js e o OTP Authenticator: uma página em HTML, CSS e JavaScript puros que gera os códigos no próprio navegador, com o código aberto no GitHub.
 
-## Decisões que valem contar
+## Decisões
 
 - Os dois são estáticos e baratos: imagens no GHCR, deploy por GitHub Actions, nginx no cluster.
-- O autenticador não manda a chave para lugar nenhum; tudo acontece no cliente.
+- A chave do autenticador fica no navegador e não é enviada a nenhum servidor.

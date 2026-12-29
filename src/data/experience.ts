@@ -14,11 +14,11 @@ export const experience: Job[] = [
     role: 'Desenvolvedor Full-stack Pleno',
     period: 'Fev 2025 – hoje',
     location: 'Curitiba, PR',
-    type: 'Tempo integral · Híbrido',
+    type: 'Tempo integral, híbrido',
     summary: 'SaaS para logística: gestão de transporte, pátio e entregas.',
     bullets: [
       'Sistemas de gestão de transporte (TMS), pátio (YMS) e entregas (DMS) em Angular, C#, .NET e Azure Functions.',
-      'Arquitetura de microsserviços com ESB e Saga Pattern; NgRx e RxJS no front.',
+      'Microsserviços com ESB e Saga Pattern no back-end, NgRx e RxJS no front-end.',
       'Ferramenta interna de suporte com servidor MCP, para a equipe consultar a operação em linguagem natural.',
     ],
   },
@@ -28,11 +28,11 @@ export const experience: Job[] = [
     period: 'Mai 2023 – Fev 2025',
     location: 'Remoto',
     type: 'Tempo integral',
-    summary: 'Comercialização de medicamentos de alta complexidade entre indústrias e instituições de saúde.',
+    summary: 'Venda de medicamentos de alta complexidade da indústria para instituições de saúde.',
     bullets: [
-      'Sistema de gestão do ciclo licitatório conectando indústrias farmacêuticas e hospitais.',
+      'Sistema de gestão de licitações entre indústrias farmacêuticas e hospitais.',
       'Aplicações full-stack em Angular 7+ e .NET C#, com MySQL.',
-      'Integração contínua no Azure DevOps e Kanban no dia a dia.',
+      'Integração contínua no Azure DevOps e quadro Kanban.',
     ],
   },
   {
@@ -52,7 +52,7 @@ export const experience: Job[] = [
     period: 'Jul 2022 – Jun 2024',
     location: 'Cuiabá, MT',
     type: 'Terceirizado',
-    summary: 'Soluções para o setor público.',
+    summary: 'Sistemas para o setor público.',
     bullets: [
       'Front-end em Angular 6+ em vários projetos de governo.',
       'Ajustes de back-end e funcionalidades novas em Java e Spring Boot.',
@@ -64,7 +64,7 @@ export const experience: Job[] = [
     period: 'Dez 2021 – Jun 2022',
     location: 'Cuiabá, MT',
     type: 'Freelance',
-    summary: 'Setor público, como freelancer.',
+    summary: 'Sistemas para o setor público, como freelancer.',
     bullets: [
       'Front-end em Angular 6+, back-end e correções em Java e Spring Boot.',
     ],
@@ -77,7 +77,7 @@ export const experience: Job[] = [
     type: 'Tempo integral',
     summary: 'Alocado no Banco do Brasil.',
     bullets: [
-      'Soluções em Java, JSP e jQuery para o maior banco da América Latina.',
+      'Sistemas em Java, JSP e jQuery para o banco.',
     ],
   },
   {
@@ -86,9 +86,9 @@ export const experience: Job[] = [
     period: 'Set 2021 – Nov 2021',
     location: 'Cuiabá, MT',
     type: 'Tempo integral',
-    summary: 'Entrada na empresa, com formação em Java, Spring e Angular.',
+    summary: 'Entrada na empresa, com treinamento em Java, Spring e Angular.',
     bullets: [
-      'Treinamento em Java, Spring, Angular, Jira e Bitbucket aplicado em projetos de clientes.',
+      'O treinamento, com Jira e Bitbucket, foi aplicado em projetos de clientes.',
     ],
   },
   {
@@ -96,12 +96,12 @@ export const experience: Job[] = [
     role: 'Fundador',
     period: 'Abr 2021 – Ago 2023',
     location: 'Curitiba, PR',
-    type: 'Tempo integral · Remoto',
-    summary: 'Consultoria de software própria, com clientes de vários segmentos.',
+    type: 'Tempo integral, remoto',
+    summary: 'A minha consultoria de software, com clientes de vários segmentos.',
     bullets: [
-      'Soluções sob medida em Angular 10+, Java/Spring Boot, C#, Oracle, MySQL e PostgreSQL.',
-      'DevOps com Jenkins, Docker e Kubernetes; interfaces com Tailwind CSS e PrimeNG.',
-      'Relacionamento com clientes, proposta, entrega e operação.',
+      'Sistemas sob encomenda em Angular 10+, Java com Spring Boot, C#, Oracle, MySQL e PostgreSQL.',
+      'Deploy com Jenkins, Docker e Kubernetes. Telas com Tailwind CSS e PrimeNG.',
+      'Também cuidava da proposta, da conversa com o cliente, da entrega e da operação.',
     ],
   },
   {
@@ -109,11 +109,11 @@ export const experience: Job[] = [
     role: 'Desenvolvedor Front-end',
     period: 'Fev 2020 – Ago 2021',
     location: 'Florianópolis, SC',
-    type: 'Terceirizado · Remoto',
+    type: 'Terceirizado, remoto',
     summary: 'Consultoria de software, com projetos em Angular e Java.',
     bullets: [
       'Angular nas versões mais recentes da época e back-end em Java com Spring Boot.',
-      'Scrum com Jira; CI/CD com Jenkins; Google Cloud, Storage, RabbitMQ, SQL Server e PostgreSQL.',
+      'Jenkins, Google Cloud, RabbitMQ, SQL Server e PostgreSQL, com Scrum no Jira.',
       'Primeiros projetos com Next.js.',
     ],
   },

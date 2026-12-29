@@ -1,6 +1,6 @@
 ---
 name: Toolbelt
-tagline: Seis utilitários da barra de menus do Mac num app só, com ~13 MB de memória e 0% de CPU parado.
+tagline: Seis utilitários da barra de menus do Mac num app só, com cerca de 13 MB de memória e 0% de CPU parado.
 category: product
 status: preview
 period: 2026 – hoje
@@ -28,7 +28,7 @@ Meu Mac rodava Ice, AltTab, Flycut, Rectangle, um monitor de memória e scripts 
 
 ## O que eu construí
 
-Um app de barra de menus em Swift que junta tudo num processo só, com cada módulo ligando e desligando à parte:
+Um app de barra de menus em Swift que junta tudo num processo. Cada módulo liga e desliga à parte:
 
 - **Barra de menus:** esconde os ícones que não cabem, inclusive os que ficam atrás do notch, e mostra todos num painel abaixo do cinto.
 - **Alternar janelas:** ⌥⇥ lista as janelas de todos os apps, com busca e ações de teclado; também assume o ⌘⇥ no lugar do alternador do macOS.
@@ -39,13 +39,13 @@ Um app de barra de menus em Swift que junta tudo num processo só, com cada mód
 
 O app se atualiza sozinho: confere uma vez por dia se há versão nova, avisa no painel do cinto e numa notificação do sistema, e instala com um clique depois de conferir o SHA-256 e a assinatura Developer ID do pacote.
 
-## Decisões que valem contar
+## Decisões
 
-- Leveza como requisito: nada de polling. O app reage a eventos do sistema (arquivo mudou, app ativou, horário do próximo reset) e fica em 0% de CPU quando ninguém usa.
+- O app não faz polling. Ele reage a eventos do sistema (arquivo mudou, app ativou, horário do próximo reset) e fica em 0% de CPU quando ninguém usa.
 - Distribuição fora da App Store, porque o sandbox dela bloqueia a Acessibilidade de que o alternador e a barra dependem. O caminho é Developer ID, notarização da Apple, binário universal e DMG.
 - O atualizador é próprio, em vez do Sparkle: menos memória e o aviso integrado ao painel. A segurança vem do hash no manifesto e da exigência de assinatura do mesmo desenvolvedor.
 - O app consulta um endereço no meu domínio, que redireciona para onde os arquivos estiverem; dá para trocar a hospedagem sem lançar versão nova.
 - A landing é uma página estática num nginx no cluster de produção, com imagem por commit e rollback de um clique.
-- Release sem mão humana: subir a versão na `main` faz o GitHub Actions testar no macOS 14, 15 e 26, assinar, notarizar, publicar o DMG e atualizar o cask do Homebrew.
+- O release é automático. Quando a versão sobe na `main`, o GitHub Actions se encarrega de testar no macOS 14, 15 e 26, assinar, notarizar, publicar o DMG e atualizar o cask do Homebrew.
 - Falhas e travamentos vão para o [Radar](/projetos/radar/), outro projeto meu, só com a permissão de quem usa.
 - Código aberto, sob GPL-3.0: quem dá Acessibilidade a um app precisa poder ler o que ele faz.

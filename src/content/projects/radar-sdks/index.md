@@ -24,13 +24,13 @@ order: 15
 
 ## O problema
 
-Cada app precisava reportar ao Radar com o mínimo de código e zero risco de derrubar o próprio app. E a minha vida profissional é em .NET, do Framework antigo ao mais novo, então o SDK tinha que cobrir isso tudo.
+Cada app precisava reportar ao Radar com pouco código e sem correr o risco de cair por causa disso. Como trabalho com .NET, do Framework antigo ao mais novo, o SDK tinha que cobrir todas essas versões.
 
 ## O que eu construí
 
 Três SDKs. O de Node.js e NestJS, publicado no npm como `@oconde/radar`, captura erros com o trecho de código e o contexto da requisição. O de Python cobre erros, logs, requisições e tarefas agendadas. O de C# vai do .NET Framework 3.5 ao .NET 10: middleware para ASP.NET Core, adaptadores para `ILogger`, Serilog, NLog e log4net, e testes rodando em Linux e Windows no CI.
 
-## Decisões que valem contar
+## Decisões
 
 - Sem dependências em nenhuma das três linguagens.
 - Envio em lote com backoff que dorme de verdade, depois de pegar a thread de envio a 100% de CPU numa revisão.
