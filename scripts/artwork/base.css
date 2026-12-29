@@ -1,0 +1,49 @@
+@font-face {
+  font-family: 'Overpass';
+  src: url('../../node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #272e2c;
+  color: #ffffff;
+  font-family: 'Overpass', sans-serif;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sign {
+  padding: 10px;
+  border-radius: 34px;
+  background: #00633c;
+}
+
+.sign.works {
+  background: #a84a08;
+}
+
+.face {
+  height: 100%;
+  border: 5px solid #ffffff;
+  border-radius: 25px;
+}

@@ -3,11 +3,11 @@ import { getCollection, render } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
-import StatusPill from '../../components/StatusPill.astro';
+import DevicePair from '../../components/DevicePair.astro';
+import Status from '../../components/Status.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import ProjectList from '../../components/ProjectList.astro';
-import Section from '../../components/Section.astro';
-import { categoryLabel, projectHost, relatedProjects, type Project } from '../../lib/projects';
+import { categoryLabel, relatedProjects, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -29,193 +29,129 @@ const related = relatedProjects(projects, project);
 <Base title={`${data.ogTitle ?? data.name} — Fernando Conde`} description={data.tagline} ogImage={og.src} ogType="article">
   <article>
     <header class="container head">
-      <div class="meta">
-        <p class="crumbs"><a href="/projetos/">Projetos</a> <span aria-hidden="true">/</span> {categoryLabel[data.category]}</p>
-        <StatusPill status={data.status} />
+      <div class="title">
+        <p><a href="/projetos/">Projetos</a> / {categoryLabel[data.category]}</p>
+        <h1>{data.name}</h1>
+        <p class="lead">{data.tagline}</p>
+        <ProjectLinks project={project} isPrimary />
       </div>
-      <h1>{data.name}</h1>
-      <p class="lead">{data.tagline}</p>
-      <ProjectLinks project={project} size="regular" />
+      <dl class="facts">
+        <div><dt>Situação</dt><dd><Status status={data.status} /></dd></div>
+        <div><dt>Período</dt><dd>{data.period}</dd></div>
+        <div><dt>Papel</dt><dd>{data.role}</dd></div>
+        {data.host && !data.links.site && <div><dt>Endereço</dt><dd>{data.host}</dd></div>}
+        <div><dt>Tecnologia</dt><dd>{data.stack.join(', ')}</dd></div>
+      </dl>
     </header>
 
     <div class="container">
-    <div class:list={['shots', { 'with-mobile': Boolean(data.mobile) }]}>
-      <Shot
-        src={data.cover}
-        srcLight={data.coverLight}
-        alt={`Tela do ${data.name} no desktop`}
-        widths={[720, 1080, 1440]}
-        sizes="(min-width: 76rem) 76rem, 100vw"
+      <DevicePair
+        name={data.name}
+        desktop={data.cover}
+        desktopLight={data.coverLight}
+        mobile={data.mobile}
+        mobileLight={data.mobileLight}
         loading="eager"
       />
-      {
-        data.mobile && (
-          <Shot
-            src={data.mobile}
-            srcLight={data.mobileLight}
-            alt={`Tela do ${data.name} no celular`}
-            widths={[390, 780]}
-            sizes="16rem"
-            loading="eager"
-            variant="phone"
-          />
-        )
-      }
-    </div>
     </div>
 
-    <div class="container body">
-      <div class="prose">
-        <Content />
-      </div>
-      <aside class="side">
-        <p class="eyebrow">Ficha</p>
-        <dl class="facts">
-          <div><dt>Situação</dt><dd><StatusPill status={data.status} /></dd></div>
-          <div><dt>Período</dt><dd>{data.period}</dd></div>
-          <div><dt>Papel</dt><dd>{data.role}</dd></div>
-          <div><dt>Onde</dt><dd class="mono">{projectHost(project)}</dd></div>
-          <div><dt>Stack</dt><dd>{data.stack.join(', ')}</dd></div>
-        </dl>
-      </aside>
+    <div class="container body prose">
+      <Content />
     </div>
 
     {
       data.gallery.length > 0 && (
         <div class="container gallery">
-          {data.gallery.map((shot) => (
-            <Shot src={shot.src} alt={shot.caption} widths={[720, 1080]} sizes="(min-width: 76rem) 37rem, 100vw" caption={shot.caption} />
+          {data.gallery.map((shot, index) => (
+            <Shot
+              src={shot.src}
+              alt={shot.caption}
+              widths={[480, 592, 720, 1184]}
+              sizes={
+                index === 0 && data.gallery.length % 2 === 1
+                  ? '(min-width: 80rem) 74rem, 94vw'
+                  : '(min-width: 80rem) 37rem, (min-width: 48rem) 47vw, 94vw'
+              }
+              caption={shot.caption}
+            />
           ))}
         </div>
       )
     }
   </article>
 
-  <Section eyebrow="Continue vendo" title="Mais projetos">
-    <ProjectList projects={related} />
-  </Section>
+  <section class="container related">
+    <h2>Outros projetos</h2>
+    <ProjectList projects={related} headingLevel={3} />
+  </section>
 </Base>
 
 <style>
   .head {
     display: grid;
-    gap: 1.25rem;
-    padding-block: 3.5rem 2.5rem;
-    justify-items: start;
+    gap: 2rem;
+    padding-block: 2rem 2.5rem;
   }
 
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .crumbs {
-    padding: 0.3rem 0.85rem;
-    border-radius: var(--radius-pill);
-    background: var(--card);
-    border: 1px solid var(--line);
-    color: var(--ink-mute);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .crumbs a {
-    color: var(--ink);
-  }
-
-  .crumbs a:hover {
-    color: var(--link);
-  }
-
-  .crumbs span {
-    margin-inline: 0.3rem;
-  }
-
-  .head h1 {
-    font-size: clamp(3rem, 8vw, 5.5rem);
-  }
-
-  .head :global(.links) {
-    margin-top: 0.5rem;
-  }
-
-  .shots {
+  .title {
     display: grid;
-    gap: 1.5rem;
-    align-items: center;
-    padding: 1rem;
-    border-radius: var(--radius-large);
-    background: var(--band);
+    gap: 1rem;
+    align-content: start;
   }
 
-  .shots :global(.frame) {
-    box-shadow: var(--shadow-app);
+  .facts {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
   }
 
-  .shots :global(.phone) {
-    margin-inline: auto;
+  .facts div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    column-gap: 1rem;
+  }
+
+  .facts dt {
+    color: var(--ink-soft);
   }
 
   .body {
-    display: grid;
-    gap: 2.5rem;
-    padding-block: 3rem;
-  }
-
-  .side {
-    align-self: start;
-    display: grid;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-large);
-    background: var(--card);
-  }
-
-  .side .facts {
-    grid-template-columns: 5.5rem 1fr;
-  }
-
-  .side .facts > div:first-child dt,
-  .side .facts > div:first-child dd {
-    border-top: 0;
+    padding-block: 3.5rem;
   }
 
   .gallery {
     display: grid;
-    gap: 2.5rem 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-    padding-top: 1rem;
+    gap: 2.5rem 1.25rem;
+  }
+
+  .related {
+    display: grid;
+    gap: 2rem;
+    margin-top: 5rem;
   }
 
   @media (min-width: 48rem) {
-    .shots {
-      padding: 2rem;
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery :global(.shot:first-child:nth-last-child(odd)) {
+      grid-column: 1 / -1;
     }
   }
 
-  @media (min-width: 64rem) {
-    .with-mobile {
-      grid-template-columns: 1fr 15rem;
-      gap: 2.5rem;
+  @media (min-width: 60rem) {
+    .head {
+      grid-template-columns: 7fr 5fr;
+      padding-block: 2.5rem 3rem;
     }
 
-    .shots {
-      padding: 3rem;
+    .facts {
+      padding-top: 2.75rem;
     }
 
     .body {
-      grid-template-columns: minmax(0, var(--measure)) minmax(16rem, 22rem);
-      justify-content: space-between;
-      gap: 5rem;
       padding-block: 4.5rem;
-    }
-
-    .side {
-      position: sticky;
-      top: 5.5rem;
     }
   }
 </style>

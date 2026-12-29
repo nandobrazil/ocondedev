@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Timeline from '../components/Timeline.astro';
-import { experience } from '../data/experience';
+import Employers from '../components/Employers.astro';
+import SkillTable from '../components/SkillTable.astro';
 ---
 
 <Base
@@ -9,20 +9,26 @@ import { experience } from '../data/experience';
   description="Trajetória profissional de Fernando Conde: Fretefy, DNA Specialty, Totem TI, Capgemini, Rocket IT, Frinfo Consultoria e Air Software, de 2015 até hoje."
 >
   <section class="container page-head">
-    <p class="pill brand">2015 até hoje</p>
-    <h1>Onde trabalhei e <span class="gradient-text">o que fiz</span></h1>
+    <h1>Experiência</h1>
     <p class="lead">
-      Comecei em 2015 com VB.NET no setor público; passei por consultorias, banco, saúde e logística; fundei a minha
-      consultoria no meio do caminho. Hoje divido o tempo entre o trabalho na Fretefy e os meus produtos.
+      Comecei em 2015, com VB.NET em sistemas para o setor público. Depois vieram consultorias, um banco, a área da
+      saúde e a minha própria consultoria, a Frinfo, aberta em 2021. Hoje divido o tempo entre a Fretefy e os meus
+      produtos.
     </p>
   </section>
-  <div class="container timeline">
-    <Timeline jobs={experience} />
+  <div class="container">
+    <Employers />
   </div>
+  <section class="container skills" id="stack">
+    <h2>Ferramentas e linguagens</h2>
+    <SkillTable />
+  </section>
 </Base>
 
 <style>
-  .timeline {
-    padding-top: 0.5rem;
+  .skills {
+    display: grid;
+    gap: 2rem;
+    margin-top: 5rem;
   }
 </style>

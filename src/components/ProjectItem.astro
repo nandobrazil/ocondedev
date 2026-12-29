@@ -1,17 +1,18 @@
 ---
 import Shot from './Shot.astro';
-import StatusPill from './StatusPill.astro';
-import StackCluster from './StackCluster.astro';
+import Status from './Status.astro';
 import ProjectLinks from './ProjectLinks.astro';
-import { categoryLabel, type Project } from '../lib/projects';
+import type { Project } from '../lib/projects';
 
 interface Props {
   project: Project;
-  eager?: boolean;
+  headingLevel?: 2 | 3;
+  isEager?: boolean;
 }
 
-const { project, eager = false } = Astro.props;
+const { project, headingLevel = 2, isEager = false } = Astro.props;
 const { data } = project;
+const Heading = `h${headingLevel}` as const;
 const href = `/projetos/${project.id}/`;
 const search = [data.name, data.tagline, ...data.stack].join(' ').toLowerCase();
 ---
@@ -21,112 +22,97 @@ const search = [data.name, data.tagline, ...data.stack].join(' ').toLowerCase();
     <Shot
       src={data.cover}
       srcLight={data.coverLight}
-      alt={`Tela do ${data.name}`}
-      widths={[480, 720, 960]}
-      sizes="(min-width: 48rem) 26rem, 100vw"
-      loading={eager ? 'eager' : 'lazy'}
-      variant="thumb"
+      alt=""
+      widths={[320, 640]}
+      sizes="(min-width: 48rem) 18rem, 94vw"
+      loading={isEager ? 'eager' : 'lazy'}
     />
   </a>
-  <div class="body">
-    <div class="meta">
-      <span class="category">{categoryLabel[data.category]}</span>
-      <StatusPill status={data.status} />
-    </div>
-    <h3><a href={href}>{data.name}</a></h3>
-    <p class="tagline">{data.tagline}</p>
-    <div class="foot">
-      <ProjectLinks project={project} />
-      <StackCluster stack={data.stack} max={4} />
-    </div>
+  <div class="what">
+    <Heading class="name"><a class="plain-link" href={href}>{data.name}</a></Heading>
+    <p>{data.tagline}</p>
+    <p class="stack">{data.stack.join(', ')}</p>
+  </div>
+  <div class="where">
+    <p><Status status={data.status} /> <span class="period">{data.period}</span></p>
+    <ProjectLinks project={project} />
   </div>
 </article>
 
 <style>
   .project {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-large);
-    background: var(--canvas);
-    overflow: hidden;
-    transition:
-      border-color 0.25s ease,
-      transform 0.45s var(--ease-settle),
-      box-shadow 0.45s var(--ease-settle);
+    display: grid;
+    gap: 0.9rem;
   }
 
   .project[hidden] {
     display: none;
   }
 
-  .project:hover {
-    border-color: var(--line-strong);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-app);
-  }
-
-  .thumb {
-    display: block;
-    padding: 0.5rem 0.5rem 0;
-  }
-
-  .thumb :global(.frame) {
-    border-radius: var(--radius-card);
-  }
-
-  .body {
+  .what {
     display: grid;
-    gap: 0.6rem;
-    flex: 1;
+    gap: 0.4rem;
     align-content: start;
-    padding: 1.1rem 1.4rem 1.4rem;
   }
 
-  .meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-
-  .category {
-    color: var(--ink-mute);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-
-  h3 {
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-  }
-
-  h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-
-  .tagline {
-    color: var(--ink-soft);
-    font-size: 0.9375rem;
-    line-height: 1.5;
+  .what p {
+    max-width: 34rem;
     text-wrap: pretty;
   }
 
-  .foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: auto;
-    padding-top: 0.6rem;
+  .name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
   }
 
-  .foot :global(.cluster) {
-    margin-left: auto;
+  .stack,
+  .period {
+    color: var(--ink-soft);
+  }
+
+  .stack {
+    font-size: 0.9375rem;
+  }
+
+  .where {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    font-size: 1rem;
+  }
+
+  .period {
+    margin-left: 0.6rem;
+  }
+
+  @media (min-width: 48rem) {
+    .project {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      column-gap: 2rem;
+    }
+
+    .thumb {
+      grid-row: span 2;
+    }
+
+    .what,
+    .where {
+      grid-column: 2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .project {
+      grid-template-columns: 18rem minmax(0, 1fr) 15rem;
+    }
+
+    .thumb {
+      grid-row: auto;
+    }
+
+    .where {
+      grid-column: 3;
+    }
   }
 </style>

@@ -1,0 +1,78 @@
+---
+import { levelLabel, skillGroups } from '../data/skills';
+---
+
+<div class="groups">
+  {
+    skillGroups.map((group) => (
+      <section class="group">
+        <h3>{group.title}</h3>
+        <dl>
+          {group.items.map((skill) => (
+            <div>
+              <dt>{skill.name}</dt>
+              <dd class="level">{levelLabel[skill.level]}</dd>
+              <dd>{skill.note}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .group {
+    display: grid;
+    gap: 0.75rem 2rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    grid-column: 1 / -1;
+    text-wrap: pretty;
+  }
+
+  .level {
+    grid-column: 2;
+    grid-row: 1;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 60rem) {
+    .group {
+      grid-template-columns: 4fr 8fr;
+    }
+
+    dl {
+      gap: 0.4rem;
+    }
+
+    dl div {
+      grid-template-columns: 12rem 6rem minmax(0, 1fr);
+    }
+
+    dd {
+      grid-column: auto;
+    }
+  }
+</style>

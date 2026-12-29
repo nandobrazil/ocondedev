@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
   description="Privacidade do Jarvis, aplicativo de uso pessoal."
   isIndexed={false}
 >
-  <section class="container privacy">
+  <section class="container page-head">
     <h1>Jarvis: privacidade</h1>
     <p>
       O Jarvis é um aplicativo pessoal, usado só por quem o criou. Ele acessa no Google Drive apenas os arquivos que ele
@@ -19,13 +19,7 @@ import Base from '../../layouts/Base.astro';
 </Base>
 
 <style>
-  .privacy {
-    padding-block: 6rem 4rem;
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  .privacy p {
-    max-width: 42rem;
+  p {
+    max-width: var(--measure);
   }
 </style>

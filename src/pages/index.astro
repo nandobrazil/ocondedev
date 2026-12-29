@@ -1,19 +1,47 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import CompanyStrip from '../components/CompanyStrip.astro';
-import StatsBand from '../components/StatsBand.astro';
-import Section from '../components/Section.astro';
-import ProjectRow from '../components/ProjectRow.astro';
-import SkillGroups from '../components/SkillGroups.astro';
-import Timeline from '../components/Timeline.astro';
-import ContactCta from '../components/ContactCta.astro';
+import Sign from '../components/Sign.astro';
+import Shot from '../components/Shot.astro';
+import DevicePair from '../components/DevicePair.astro';
+import ProjectLinks from '../components/ProjectLinks.astro';
 import { profile } from '../data/profile';
 import { experience } from '../data/experience';
+import { skillGroups, type SkillLevel } from '../data/skills';
+import { groupByEmployer } from '../lib/experience';
 import { featuredProjects } from '../lib/projects';
+import phoneStock from '../content/projects/anunciabem/devices.webp';
+import workoutEditorDark from '../content/projects/tredi/editor-dark.webp';
+import workoutEditorLight from '../content/projects/tredi/editor-light.webp';
+import sourceContext from '../content/projects/radar/source-context.webp';
 
-const featured = featuredProjects(await getCollection('projects'));
+const projects = await getCollection('projects');
+const featured = featuredProjects(projects);
+const findProject = (id: string) => {
+  const project = projects.find((candidate) => candidate.id === id);
+  if (!project) throw new Error(`Missing project ${id}`);
+  return project;
+};
+
+const anunciabem = findProject('anunciabem');
+const tredi = findProject('tredi');
+const radar = findProject('radar');
+const platform = findProject('vps-platform');
+const smaller = ['kemetlabs', 'arvorede-link', 'condefin'].map(findProject);
+const employers = groupByEmployer(experience);
+
+const skills = skillGroups.flatMap((group) => group.items);
+const levels: { level: SkillLevel; title: string }[] = [
+  { level: 'daily', title: 'Uso todo dia' },
+  { level: 'solid', title: 'Uso bem' },
+  { level: 'used', title: 'Já usei' },
+];
+const skillNames = (level: SkillLevel) =>
+  skills
+    .filter((skill) => skill.level === level)
+    .map((skill) => skill.name)
+    .join(', ');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -28,61 +56,282 @@ const jsonLd = {
 
 <Base
   title="Fernando Conde — Engenheiro de software full-stack"
-  description="Fernando Conde, engenheiro de software full-stack em Curitiba. Produtos completos do banco ao deploy: Angular, .NET, Node, SvelteKit, Go, Kubernetes, dois apps na App Store e agentes de IA."
+  description="Fernando Conde, engenheiro de software full-stack em Curitiba. Trabalha com sistemas de transporte na Fretefy e mantém os próprios produtos: AnunciaBem, Tredi, Radar, arvorede.link e outros."
   jsonLd={jsonLd}
 >
-  <Hero projects={featured} />
-  <CompanyStrip />
-  <StatsBand />
+  <Sign projects={featured} />
 
-  <Section
-    id="destaque"
-    eyebrow="Em destaque"
-    title="Construído e operado de ponta a ponta"
-    lead="Sete coisas no ar hoje que eu construí inteiras: produto, código, infra e operação."
-    align="center"
-  >
-    <div class="cards">
-      {featured.map((project, index) => <ProjectRow project={project} index={index} />)}
+  <section class="container work" id="destaque" aria-label="Projetos em destaque">
+    <article>
+      <header class="intro">
+        <h2><a class="plain-link" href="/projetos/anunciabem/">AnunciaBem</a></h2>
+        <div class="copy">
+          <p>
+            Loja de celular vende o mesmo modelo por preços diferentes, porque cada aparelho tem IMEI, condição, bateria e
+            custo próprios. O AnunciaBem controla o estoque desse jeito e cuida também do caixa, do financeiro e da
+            assistência técnica. A versão atual entrou no ar em novembro de 2026, com a primeira loja usando.
+          </p>
+          <ProjectLinks project={anunciabem} />
+        </div>
+      </header>
+      <Shot
+        src={phoneStock}
+        alt="Lista de aparelhos do AnunciaBem, com IMEI, condição, bateria, situação, preço e custo de cada celular, em dados de demonstração"
+        widths={[480, 720, 960, 1184, 1440]}
+        sizes="(min-width: 80rem) 74rem, 94vw"
+        loading="eager"
+      />
+    </article>
+
+    <article>
+      <header class="intro">
+        <h2><a class="plain-link" href="/projetos/tredi/">Tredi</a></h2>
+        <div class="copy">
+          <p>
+            Personal trainer e nutricionista montam os planos. O aluno abre o treino do dia no celular e treina mesmo na
+            academia sem sinal, porque a sincronização acontece depois. O app está na App Store, e o profissional também
+            tem um editor de treinos na web.
+          </p>
+          <ProjectLinks project={tredi} />
+        </div>
+      </header>
+      <DevicePair
+        name="Tredi"
+        desktop={workoutEditorDark}
+        desktopLight={workoutEditorLight}
+        mobile={tredi.data.mobile}
+        mobileLight={tredi.data.mobileLight}
+      />
+    </article>
+
+    <div class="smaller">
+      {
+        smaller.map((project) => (
+          <article>
+            <a href={`/projetos/${project.id}/`} tabindex="-1" aria-hidden="true">
+              <Shot
+                src={project.data.cover}
+                alt=""
+                widths={[384, 720]}
+                sizes="(min-width: 80rem) 24rem, (min-width: 48rem) 31vw, 94vw"
+              />
+            </a>
+            <h3>
+              <a class="plain-link" href={`/projetos/${project.id}/`}>{project.data.name}</a>
+            </h3>
+            <p>{project.data.tagline}</p>
+          </article>
+        ))
+      }
     </div>
-    <p class="more">
-      <a class="btn ghost" href="/projetos/">Ver todos os projetos <span class="arrow" aria-hidden="true">→</span></a>
-    </p>
-  </Section>
 
-  <SkillGroups
-    title="O que eu uso, e onde está rodando"
-    lead="Agrupado por área, com o quanto uso cada coisa e onde ela está em uso de verdade."
-  />
+    <p class="more"><a href="/projetos/">Ver os {projects.length} projetos, inclusive os que estão parados</a></p>
+  </section>
 
-  <Section
-    id="trajetoria"
-    eyebrow="Trajetória"
-    title="Onze anos, cinco setores"
-    lead="Setor público, saúde, banco, logística e a minha própria consultoria."
-  >
-    <Timeline jobs={experience.slice(0, 5)} compact />
-    <p class="more start">
-      <a class="btn ghost" href="/experiencia/">Experiência completa <span class="arrow" aria-hidden="true">→</span></a>
-    </p>
-  </Section>
+  <section class="container">
+    <h2>Como isso fica no ar</h2>
+    <div class="operation">
+      <article>
+        <Shot
+          src={sourceContext}
+          alt="Documentação do Radar mostrando um erro com o trecho de código onde ele aconteceu"
+          widths={[480, 592, 720, 1080]}
+          sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 47vw, 94vw"
+        />
+        <h3><a class="plain-link" href="/projetos/radar/">Radar</a></h3>
+        <p>
+          Tenho mais de uma dúzia de apps no ar, e é pelo Radar que fico sabendo quando um deles quebra. Ele junta uptime,
+          logs e erros, mostra o trecho de código de cada erro e avisa por <span class="together">e-mail</span> ou no celular.
+        </p>
+        <ProjectLinks project={radar} />
+      </article>
+      <article>
+        <Shot
+          src={platform.data.cover}
+          alt="Diagrama dos dois servidores: produção com backup contínuo, laboratório com testes e este site, e o caminho do código até o ar"
+          widths={[480, 592, 720, 1080]}
+          sizes="(min-width: 80rem) 37rem, (min-width: 48rem) 47vw, 94vw"
+        />
+        <h3><a class="plain-link" href="/projetos/vps-platform/">Plataforma das VPS</a></h3>
+        <p>
+          São dois servidores com k3s que eu mesmo administro. O de produção guarda 34 dias de histórico do banco, e dá para
+          voltar a qualquer instante desse período. O outro é para testes e projetos novos, inclusive este site.
+        </p>
+      </article>
+    </div>
+  </section>
 
-  <ContactCta />
+  <div class="container background">
+    <section id="stack">
+      <h2>Com o que trabalho</h2>
+      <dl>
+        {
+          levels.map(({ level, title }) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>{skillNames(level)}.</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p><a href="/experiencia/#stack">Onde usei cada uma</a></p>
+    </section>
+    <section id="trajetoria">
+      <h2>Onde trabalhei</h2>
+      <ol>
+        {
+          employers.map((employer) => (
+            <li>
+              <span class="company">{employer.company}</span>
+              <span class="role">{employer.jobs[0].role}</span>
+              <span class="period">{employer.period}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <p><a href="/experiencia/">O que fiz em cada empresa</a></p>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .cards {
+  .work {
     display: grid;
-    gap: 1.25rem;
+    gap: 5rem;
+    padding-block: 4rem 5rem;
+  }
+
+  .intro {
+    display: grid;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .copy {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 43rem;
+  }
+
+  article p {
+    text-wrap: pretty;
+  }
+
+  .together {
+    white-space: nowrap;
+  }
+
+  .smaller,
+  .operation {
+    display: grid;
+    gap: 2.5rem 1.25rem;
+  }
+
+  .smaller article,
+  .operation article {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+
+  .smaller h3,
+  .operation h3 {
+    margin-top: 0.6rem;
+  }
+
+  .smaller p,
+  .operation p {
+    max-width: 34rem;
   }
 
   .more {
-    display: flex;
-    justify-content: center;
-    padding-top: 2rem;
+    margin-top: -2rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
   }
 
-  .more.start {
-    justify-content: flex-start;
+  .operation {
+    margin-top: 1.5rem;
+  }
+
+  .background {
+    display: grid;
+    gap: 4rem 2rem;
+    margin-top: 5rem;
+  }
+
+  .background section {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .background dl {
+    display: grid;
+    gap: 1rem;
+  }
+
+  dt,
+  .company {
+    font-weight: 700;
+  }
+
+  .background ol {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .background li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+  }
+
+  .role {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .period {
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 48rem) {
+    .smaller {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .operation {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .work {
+      gap: 6rem;
+      padding-block: 5rem 6rem;
+    }
+
+    .intro {
+      grid-template-columns: 4fr 8fr;
+    }
+
+    .more {
+      margin-top: -3rem;
+    }
+
+    .background {
+      grid-template-columns: 5fr 7fr;
+      margin-top: 6rem;
+    }
+
+    .background li {
+      grid-template-columns: 11rem 1fr auto;
+    }
+
+    .role {
+      grid-row: auto;
+      grid-column: auto;
+    }
   }
 </style>

@@ -8,6 +8,7 @@ const projects = defineCollection({
     z.object({
       name: z.string(),
       tagline: z.string().max(120),
+      signText: z.string().max(48).optional(),
       category: z.enum(['product', 'lab', 'infra', 'library', 'personal']),
       status: z.enum(['live', 'preview', 'frozen', 'archived', 'private']),
       period: z.string(),

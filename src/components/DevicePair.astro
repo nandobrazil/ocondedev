@@ -1,0 +1,58 @@
+---
+import type { ImageMetadata } from 'astro';
+import Shot from './Shot.astro';
+
+interface Props {
+  name: string;
+  desktop: ImageMetadata;
+  desktopLight?: ImageMetadata;
+  mobile?: ImageMetadata;
+  mobileLight?: ImageMetadata;
+  loading?: 'lazy' | 'eager';
+}
+
+const { name, desktop, desktopLight, mobile, mobileLight, loading = 'lazy' } = Astro.props;
+---
+
+<div class:list={['pair', { single: !mobile }]}>
+  <Shot
+    src={desktop}
+    srcLight={desktopLight}
+    alt={`Tela do ${name} no computador`}
+    widths={[480, 720, 920, 1184, 1440]}
+    sizes={mobile ? '(min-width: 80rem) 57rem, (min-width: 48rem) 76vw, 94vw' : '(min-width: 80rem) 74rem, 94vw'}
+    loading={loading}
+  />
+  {
+    mobile && (
+      <Shot
+        src={mobile}
+        srcLight={mobileLight}
+        alt={`Tela do ${name} no celular`}
+        widths={[260, 390]}
+        sizes="(min-width: 48rem) 17rem, 60vw"
+        loading={loading}
+        isPhone
+      />
+    )
+  }
+</div>
+
+<style>
+  .pair {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .pair :global(.phone) {
+      max-width: 16rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .pair:not(.single) {
+      grid-template-columns: 1440fr 416fr;
+    }
+  }
+</style>

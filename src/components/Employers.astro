@@ -1,0 +1,81 @@
+---
+import { experience } from '../data/experience';
+import { groupByEmployer } from '../lib/experience';
+
+const employers = groupByEmployer(experience);
+---
+
+<ol class="employers">
+  {
+    employers.map((employer) => (
+      <li class="employer">
+        <h2>{employer.company}</h2>
+        <div class="jobs">
+          {employer.jobs.map((job) => (
+            <section>
+              <h3>{job.role}</h3>
+              <p class="when">
+                {job.period}, {job.location}. {job.type}.
+              </p>
+              <p>{job.summary}</p>
+              <ul>
+                {job.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .employers {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .employer {
+    display: grid;
+    gap: 1rem 2rem;
+  }
+
+  .jobs {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .when {
+    margin-bottom: 0.6rem;
+    color: var(--ink-soft);
+  }
+
+  section p,
+  section ul {
+    max-width: var(--measure);
+  }
+
+  section ul {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  section li::marker {
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 60rem) {
+    .employer {
+      grid-template-columns: 4fr 8fr;
+    }
+
+    h3 {
+      margin-top: 0.3rem;
+    }
+  }
+</style>

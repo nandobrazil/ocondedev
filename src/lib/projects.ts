@@ -22,14 +22,20 @@ export const categoryLabel: Record<ProjectCategory, string> = {
 
 export const categoryOrder: ProjectCategory[] = ['product', 'lab', 'infra', 'library', 'personal'];
 
-export const linkLabel: Record<keyof Project['data']['links'], string> = {
-  site: 'Site',
-  docs: 'Docs',
-  status: 'Status',
-  repo: 'Repositório',
-  package: 'Pacote',
+type ProjectLinkKey = keyof Project['data']['links'];
+
+const linkLabel: Record<Exclude<ProjectLinkKey, 'site'>, string> = {
+  docs: 'Documentação',
+  status: 'Página de status',
+  repo: 'Código no GitHub',
+  package: 'Pacote no npm',
   store: 'App Store',
 };
+
+export const projectLinks = (project: Project) =>
+  (Object.entries(project.data.links) as [ProjectLinkKey, string | undefined][]).flatMap(([key, url]) =>
+    url ? [{ url, label: key === 'site' ? new URL(url).host : linkLabel[key] }] : [],
+  );
 
 export const sortProjects = (projects: Project[]) => [...projects].sort((a, b) => a.data.order - b.data.order);
 
@@ -44,10 +50,4 @@ export const relatedProjects = (projects: Project[], current: Project, count = 3
   const sameCategory = others.filter((project) => project.data.category === current.data.category);
   const rest = others.filter((project) => project.data.category !== current.data.category);
   return [...sameCategory, ...rest].slice(0, count);
-};
-
-export const projectHost = (project: Project) => {
-  if (project.data.host) return project.data.host;
-  const url = project.data.links.site ?? project.data.links.docs ?? project.data.links.status;
-  return url ? new URL(url).host : project.data.name.toLowerCase();
 };

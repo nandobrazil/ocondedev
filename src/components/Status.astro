@@ -1,0 +1,30 @@
+---
+import { statusLabel, type ProjectStatus } from '../lib/projects';
+
+interface Props {
+  status: ProjectStatus;
+}
+
+const { status } = Astro.props;
+---
+
+<span class={status}>{statusLabel[status]}</span>
+
+<style>
+  span {
+    font-weight: 700;
+    color: var(--status-frozen);
+  }
+
+  .live {
+    color: var(--status-live);
+  }
+
+  .preview {
+    color: var(--status-preview);
+  }
+
+  .private {
+    color: var(--status-private);
+  }
+</style>

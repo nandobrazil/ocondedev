@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 40px;
+        width: 1440px;
+        height: 900px;
+        padding: 56px;
+        background: #46504c;
+      }
+
+      .face {
+        padding: 40px 44px;
+      }
+
+      h1 {
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .face p {
+        margin-top: 6px;
+        font-size: 28px;
+        font-weight: 500;
+      }
+
+      .face ul {
+        display: grid;
+        gap: 22px;
+        margin-top: 30px;
+        padding-top: 32px;
+        border-top: 5px solid #ffffff;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .route {
+        grid-column: 1 / -1;
+      }
+
+      h2 {
+        font-size: 34px;
+        font-weight: 800;
+      }
+
+      ol {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 26px;
+        border-top: 8px solid #ffd24a;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      ol li {
+        position: relative;
+        padding-top: 26px;
+      }
+
+      ol li::before {
+        content: '';
+        position: absolute;
+        top: -18px;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        border: 7px solid #ffd24a;
+        border-radius: 50%;
+        background: #46504c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sign">
+      <div class="face">
+        <h1>Produção</h1>
+        <p>k3s, Traefik e cert-manager</p>
+        <ul>
+          <li>Postgres 17 com WAL-G e 34 dias de histórico</li>
+          <li>Redis 7, com um usuário por app</li>
+          <li>arvorede.link, Tredi, Radar e outros apps com usuário real</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sign works">
+      <div class="face">
+        <h1>Laboratório</h1>
+        <p>k3s, Traefik e cert-manager</p>
+        <ul>
+          <li>Postgres 17 e Redis 7 compartilhados</li>
+          <li>Testes, stagings, prévias e este site</li>
+          <li>O meu ambiente de trabalho</li>
+        </ul>
+      </div>
+    </div>
+    <div class="route">
+      <h2>Do código até o ar</h2>
+      <ol>
+        <li>push na main</li>
+        <li>GitHub Actions</li>
+        <li>imagem no GHCR</li>
+        <li>runner da VPS</li>
+        <li>kubectl apply</li>
+        <li>smoke</li>
+        <li>cartão no Hub</li>
+      </ol>
+    </div>
+  </body>
+</html>

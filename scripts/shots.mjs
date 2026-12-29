@@ -39,12 +39,23 @@ async function capture(browser, target, colorScheme = 'dark') {
   await context.close();
 }
 
-async function renderOg(browser) {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  await page.goto(`file://${resolve(root, 'scripts/og.html')}`);
-  await page.waitForTimeout(500);
-  await page.screenshot({ type: 'png', path: resolve(root, 'public/og-home.png') });
+async function renderArtwork(browser, { source, width, height }) {
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await page.goto(`file://${resolve(root, 'scripts/artwork', source)}`);
+  await page.evaluate(() => document.fonts.ready);
+  const png = await page.screenshot({ type: 'png' });
   await page.close();
+  return png;
+}
+
+async function renderOg(browser) {
+  const png = await renderArtwork(browser, { source: 'og.html', width: 1200, height: 630 });
+  await writeFile(resolve(root, 'public/og-home.png'), await sharp(png).png({ palette: true }).toBuffer());
+}
+
+async function renderPlatform(browser) {
+  const png = await renderArtwork(browser, { source: 'vps-platform.html', width: 1440, height: 900 });
+  await writeWebp(png, resolve(projectsDir, 'vps-platform/desktop.webp'), 82);
 }
 
 const browser = await chromium.launch();
@@ -60,5 +71,6 @@ for (const target of selected) {
   }
 }
 if (!only.size || only.has('og')) await renderOg(browser);
+if (!only.size || only.has('vps-platform')) await renderPlatform(browser);
 await browser.close();
 process.exit(failed ? 1 : 0);

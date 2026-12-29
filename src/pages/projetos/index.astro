@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectList from '../../components/ProjectList.astro';
-import Section from '../../components/Section.astro';
 import { githubRepos } from '../../data/github';
 import { sortProjects } from '../../lib/projects';
 
@@ -12,14 +11,13 @@ const live = projects.filter((project) => project.data.status === 'live').length
 
 <Base
   title="Projetos — oconde.dev"
-  description="Tudo que Fernando Conde construiu e mantém: produtos no ar, laboratórios, a infra que os sustenta e as bibliotecas que publicou."
+  description="Os projetos de Fernando Conde: produtos no ar, experimentos, a infraestrutura onde eles rodam e as bibliotecas de código aberto."
 >
   <section class="container page-head">
-    <p class="pill brand"><b>{live}</b> no ar · {projects.length} projetos</p>
-    <h1>Tudo que <span class="gradient-text">construí</span> e mantenho</h1>
+    <h1>Projetos</h1>
     <p class="lead">
-      Produtos no ar, laboratórios em andamento, a infra que sustenta tudo isso e as bibliotecas que publiquei. Cada um com
-      link, print e as decisões que valem contar.
+      São {projects.length}, e {live} estão no ar. Os outros estão em prévia, congelados ou são de uso privado, e cada um
+      diz em que pé está.
     </p>
   </section>
 
@@ -27,81 +25,80 @@ const live = projects.filter((project) => project.data.status === 'live').length
     <ProjectList projects={projects} filterable eagerCount={3} />
   </div>
 
-  <Section eyebrow="Código aberto" title="Mais no GitHub" lead="Repositórios públicos de outras épocas e de outras curiosidades.">
+  <section class="container github">
+    <header>
+      <h2>Outros repositórios</h2>
+      <p>Código público no GitHub, de várias épocas.</p>
+    </header>
     <ul class="repos">
       {
         githubRepos.map((repo) => (
           <li>
-            <a href={repo.url} target="_blank" rel="noopener">
-              <span class="name">{repo.name}</span>
-              <span class="description">{repo.description}</span>
-              <span class="language mono">{repo.language}</span>
-            </a>
+            <a href={repo.url} target="_blank" rel="noopener">{repo.name}</a>
+            <span>{repo.description}</span>
+            <span class="language">{repo.language}</span>
           </li>
         ))
       }
     </ul>
-  </Section>
+  </section>
 </Base>
 
 <style>
-  .page-head {
-    padding-bottom: 2.5rem;
+  .github {
+    display: grid;
+    gap: 1.5rem 2rem;
+    margin-top: 5rem;
+  }
+
+  .github header {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
   }
 
   .repos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: 0.75rem;
   }
 
-  .repos a {
+  .repos li {
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-areas:
-      'name language'
-      'description description';
-    gap: 0.35rem 1rem;
-    height: 100%;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    background: var(--card);
-    transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease;
+    column-gap: 1rem;
   }
 
-  .repos a:hover {
-    border-color: var(--line-strong);
-    background: var(--canvas);
+  .repos a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
   }
 
-  .name {
-    grid-area: name;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .repos a:hover .name {
-    color: var(--link);
-  }
-
-  .description {
-    grid-area: description;
-    font-size: 0.875rem;
-    color: var(--ink-soft);
+  .repos span:not(.language) {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 
   .language {
-    grid-area: language;
-    align-self: start;
-    padding: 0.1rem 0.55rem;
-    border-radius: var(--radius-pill);
-    background: var(--canvas);
-    border: 1px solid var(--line);
     color: var(--ink-soft);
-    font-size: 0.6875rem;
+  }
+
+  @media (min-width: 60rem) {
+    .github {
+      grid-template-columns: 4fr 8fr;
+    }
+
+    .repos {
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .repos li {
+      grid-template-columns: 12rem minmax(0, 1fr) 6rem;
+    }
+
+    .repos span:not(.language) {
+      grid-row: auto;
+      grid-column: auto;
+    }
   }
 </style>

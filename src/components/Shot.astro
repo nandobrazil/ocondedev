@@ -10,54 +10,41 @@ interface Props {
   sizes: string;
   loading?: 'lazy' | 'eager';
   caption?: string;
-  variant?: 'default' | 'phone' | 'thumb';
+  isPhone?: boolean;
 }
 
-const { src, srcLight, alt, widths, sizes, loading = 'lazy', caption, variant = 'default' } = Astro.props;
+const { src, srcLight, alt, widths, sizes, loading = 'lazy', caption, isPhone = false } = Astro.props;
 ---
 
-<figure class:list={['shot', variant]}>
-  <div class="frame">
-    <Image class:list={[{ 'only-dark': srcLight }]} src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} />
-    {srcLight && <Image class="only-light" src={srcLight} alt={alt} widths={widths} sizes={sizes} loading={loading} />}
-  </div>
+<figure class:list={['shot', { phone: isPhone }]}>
+  <Image class:list={['screen', { 'only-dark': srcLight }]} src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} />
+  {srcLight && <Image class="screen only-light" src={srcLight} alt={alt} widths={widths} sizes={sizes} loading={loading} />}
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>
-  .shot :global(img) {
+  .shot {
+    min-width: 0;
+  }
+
+  .screen {
     width: 100%;
     height: auto;
+    border-radius: 0.5rem;
+    outline: 1px solid var(--edge);
+    outline-offset: -1px;
   }
 
-  .thumb :global(img) {
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top left;
-  }
-
-  .phone {
-    max-width: 16rem;
-  }
-
-  .phone .frame {
-    border-radius: 2.25rem;
-    padding: 0.45rem;
-    background: var(--ink-display);
-    border-color: var(--ink-display);
-    box-shadow: var(--shadow-app);
-  }
-
-  .phone :global(img) {
-    border-radius: 1.8rem;
+  .phone .screen {
+    border-radius: 1rem;
   }
 
   figcaption {
-    margin-top: 0.85rem;
-    font-size: 0.875rem;
-    line-height: 1.5;
+    max-width: var(--measure);
+    margin-top: 0.75rem;
     color: var(--ink-soft);
-    max-width: 32rem;
+    font-size: 1rem;
+    line-height: 1.45;
     text-wrap: pretty;
   }
 </style>
